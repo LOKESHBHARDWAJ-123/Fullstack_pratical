@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Courses — CourseHub</title>
+  <meta name="description" content="Browse all available courses on CourseHub." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <%- include('../partials/flash') %>
+
+    <div class="page-header">
+      <h1>All Courses</h1>
+      <% if (currentUser) { %>
+        <a href="/course/new" class="btn btn-primary">+ Add New Course</a>
+      <% } %>
+    </div>
+
+    <% if (courses.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>No courses yet</h2>
+        <p>Be the first to add a course!</p>
+        <% if (currentUser) { %>
+          <a href="/course/new" class="btn btn-primary">Add Course</a>
+        <% } else { %>
+          <a href="/login" class="btn btn-primary">Login to Add</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="course-grid">
+        <% for (let course of courses) { %>
+          <div class="course-card">
+            <div class="card-img-wrap">
+              <img src="<%= course.image %>" alt="<%= course.courseName %>" class="card-img" onerror="this.src='https://via.placeholder.com/400x220?text=Course+Image'" />
+            </div>
+            <div class="card-body">
+              <h2 class="card-title"><%= course.courseName %></h2>
+              <div class="card-meta">
+                <span class="badge">⏱ <%= course.duration %></span>
+                <span class="badge badge-green">₹<%= course.price %></span>
+              </div>
+              <p class="card-date">🗓 Starts: <%= new Date(course.courseStartDate).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric'}) %></p>
+              <div class="card-actions">
+                <a href="/courses/<%= course._id %>" class="btn btn-sm">View Details</a>
+                <% if (currentUser) { %>
+                  <a href="/courses/<%= course._id %>/edit" class="btn btn-sm btn-secondary">Edit</a>
+                  <form action="/courses/<%= course._id %>?_method=DELETE" method="POST" class="inline-form" onsubmit="return confirm('Delete this course?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

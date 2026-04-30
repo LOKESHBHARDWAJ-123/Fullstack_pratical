@@ -1,0 +1,17 @@
+<%# ── Navbar Partial ── %>
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="/courses">📚 CourseHub</a>
+  </div>
+  <div class="nav-links">
+    <a href="/courses">All Courses</a>
+    <% if (currentUser) { %>
+      <a href="/course/new" class="btn-nav">+ New Course</a>
+      <span class="nav-user">👤 <%= currentUser.username %></span>
+      <a href="/logout" class="btn-nav btn-outline">Logout</a>
+    <% } else { %>
+      <a href="/login" class="btn-nav">Login</a>
+      <a href="/register" class="btn-nav btn-outline">Register</a>
+    <% } %>
+  </div>
+</nav>
